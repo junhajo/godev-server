@@ -8,7 +8,7 @@ Go 개발 서버
 
 ## Container environment
 * OS: ubuntu 22.04.5
-* Go: v1.25.5
+* Go: v1.25.12
 * GOPATH=/go/bin
 * PATH=/usr/local/go/bin:$PATH
 
@@ -107,7 +107,7 @@ drwxr-xr-x  2 5000 2000 4096 Apr  2 15:32 data
 * godev-server container
 ```yaml
   godev-server:
-    image: godev-server:${GO_VERSION}
+    image: godev-server:${GO_VERSION}-${ARCH}
 ...
     volumes:
     - ~/container/godev-server/home:/home
@@ -135,8 +135,8 @@ drwxr-xr-x  2 5000 2000 4096 Apr  2 15:32 data
 * Go version & ssh port forwarding & mongodb port & redis port
 ```bash
 $ cat ./.env
-GO_VERSION=1.25.5
-HOST_PORT=26041
+GO_VERSION=1.25.12
+HOST_PORT=26121
 MONGODB_PORT=27017
 REDIS_PORT=6379
 ```
@@ -153,7 +153,7 @@ $ ./svc run
 $ ./svc ssh
 
 # external access via ssh
-$ ssh <host-ip> -p 26041
+$ ssh <host-ip> -p 26121
 
 # container stop
 $ ./svc stop
