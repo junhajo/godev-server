@@ -3,7 +3,10 @@ services:
     build:
       context: ./docker
       dockerfile: Dockerfile
-    image: docker.io/junhajo/godev-server:${GO_VERSION}
+      args:
+        ARCH: ${ARCH:?ARCH is requred}
+        GO_VERSION: ${GO_VERSION:?GO_VERSION is requred}
+    image: docker.io/junhajo/godev-server:${GO_VERSION:?}-${ARCH:?}
     container_name: godev-server
     hostname: godev-server-ubuntu-22045
     volumes:

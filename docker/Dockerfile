@@ -1,11 +1,12 @@
 FROM ubuntu:22.04
 
-ARG GO_VERSION=1.25.12 \
-    USERNAME=5gcf \
-    GROUPNAME=contela \
-    UID=5000 \
-    GID=2000 \
-    DEBIAN_FRONTEND=noninteractive
+ARG ARCH
+ARG GO_VERSION
+ARG USERNAME=5gcf
+ARG GROUPNAME=contela
+ARG UID=5000
+ARG GID=2000
+ARG DEBIAN_FRONTEND=noninteractive
 
 RUN \
 # 1. 패키지 설치
@@ -32,9 +33,9 @@ RUN \
 
 RUN \
 # Go 1.25.5 설치
-    curl -OL https://golang.org/dl/go${GO_VERSION}.linux-amd64.tar.gz \
-    && tar -C /usr/local -xzf go${GO_VERSION}.linux-amd64.tar.gz \
-    && rm go${GO_VERSION}.linux-amd64.tar.gz
+    curl -OL https://golang.org/dl/go${GO_VERSION}.linux-${ARCH}.tar.gz \
+    && tar -C /usr/local -xzf go${GO_VERSION}.linux-${ARCH}.tar.gz \
+    && rm go${GO_VERSION}.linux-${ARCH}.tar.gz
 
 RUN \
 # 1. 사용자(5000) 및 그룹(2000) 설정 (bash 기본 쉘)
